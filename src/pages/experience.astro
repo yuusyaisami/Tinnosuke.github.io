@@ -1,0 +1,112 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import PixelSprite from "../components/PixelSprite.astro";
+import { siteConfig } from "../config";
+import { spriteIconAssets } from "../utils/iconSprites";
+import { withBase } from "../utils/url";
+import "../styles/global.css";
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")} />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="開発経験と技術的に苦労したこと" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=M+PLUS+1p:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <title>開発経験 | {siteConfig.name}</title>
+  </head>
+  <body>
+    <Header />
+    <main class="mx-auto w-full max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <a href={withBase("/about")} class="inline-flex items-center text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
+        ← プロフィールへ戻る
+      </a>
+
+      <header class="mt-6 border-b border-slate-200 pb-8 dark:border-slate-800">
+        <p class="text-sm font-semibold uppercase tracking-[0.28em] text-blue-700 dark:text-blue-400">Development Experience</p>
+        <h1 class="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          開発経験・技術的に苦労したこと
+        </h1>
+        <p class="mt-4 text-base leading-8 text-slate-600 dark:text-slate-300">
+          個人開発で得た設計上の課題と、機能拡張を見据えた改善についてまとめています。
+        </p>
+      </header>
+
+      <div class="mt-8 space-y-6">
+        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 sm:p-8">
+          <div class="flex items-center gap-3">
+            <PixelSprite sprite={spriteIconAssets.gameBoy} height={26} />
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">開発経験</h2>
+          </div>
+          <p class="mt-6 leading-8 text-slate-600 dark:text-slate-300">
+            大学でC#とUnityを用いたゲームを約5本制作し、Unity Roomなどで公開してきました。個人制作では、企画からプログラミング、ドット絵の制作まで一貫して担当しています。
+          </p>
+        </section>
+
+        <section class="rounded-3xl border border-blue-200 bg-white p-6 shadow-[0_20px_70px_rgba(37,99,235,0.10)] dark:border-blue-900/70 dark:bg-slate-900/70 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-blue-700 dark:text-blue-400">Most Challenging Project</p>
+              <h2 class="mt-3 text-2xl font-bold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+                ゲームの機能拡張を見据えた設計の改善
+              </h2>
+            </div>
+            <span class="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">C# / Unity</span>
+          </div>
+
+          <dl class="mt-8 grid gap-5 border-y border-slate-200 py-6 dark:border-slate-800 sm:grid-cols-2">
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">技術スタック</dt>
+              <dd class="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">C#、Unity、VContainer（別作品で使用）</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">開発体制・役割</dt>
+              <dd class="mt-2 text-sm leading-7 text-slate-700 dark:text-slate-200">個人開発。ゲームシステムの設計、実装、動作確認を担当。</dd>
+            </div>
+          </dl>
+
+          <div class="space-y-8 text-base leading-8 text-slate-600 dark:text-slate-300">
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">課題</h3>
+              <p class="mt-3">短期間でゲームを完成させるため、初期の作品ではSingletonを中心としたManagerクラスに処理を集約する構成を採用しました。この方式は機能を素早く実装するうえでは有効でしたが、機能の追加に伴いManager間の依存関係が強くなり、変更の影響範囲が広がりやすいという課題がありました。</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">対応・工夫</h3>
+              <p class="mt-3">この経験を踏まえ、別の作品ではVContainerを利用し、UnityのGameObjectやMonoBehaviourに依存する処理と、ゲームの進行管理・データ処理を分離する設計に取り組んでいます。進行管理やデータ処理については、MonoBehaviourを継承しない通常のC#クラスに責務を持たせることで、Unityのライフサイクルに依存する範囲を限定し、機能ごとの役割と依存関係を明確にすることを目指しています。</p>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-slate-100">得られた学び</h3>
+              <p class="mt-3">この経験から、短期間で完成させるための実装速度だけでなく、機能追加時の変更容易性や保守性も考慮して設計する重要性を学びました。現在は、必要以上にクラスを分割するのではなく、それぞれの責務と依存関係を整理し、変更に強い構成を意識して開発しています。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 sm:p-8">
+          <div class="flex items-center gap-3">
+            <PixelSprite sprite={spriteIconAssets.hack} height={26} />
+            <h2 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">設計上の学び・今後の改善</h2>
+          </div>
+          <p class="mt-6 leading-8 text-slate-600 dark:text-slate-300">
+            Singleton中心の設計で直面した課題をもとに、VContainerを使った依存関係の整理と、Unityのライフサイクルから処理を切り離す設計改善に取り組んでいます。今後も、作品の規模や目的に応じて、実装速度と保守性のバランスを考えた構成を選択していきます。
+          </p>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2">
+            <a href="https://yuusyaisami.github.io/Tinnosuke.github.io/" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-blue-700 dark:hover:bg-blue-950/30">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Portfolio</span>
+              <span class="mt-2 block break-all text-sm font-medium text-slate-700 group-hover:text-blue-700 dark:text-slate-200 dark:group-hover:text-blue-300">yuusyaisami.github.io/Tinnosuke.github.io</span>
+            </a>
+            <a href="https://github.com/yuusyaisami/RadioBattle" target="_blank" rel="noopener noreferrer" class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 transition-colors hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800/70 dark:hover:border-blue-700 dark:hover:bg-blue-950/30">
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">GitHub</span>
+              <span class="mt-2 block break-all text-sm font-medium text-slate-700 group-hover:text-blue-700 dark:text-slate-200 dark:group-hover:text-blue-300">github.com/yuusyaisami/RadioBattle</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+    <Footer />
+  </body>
+</html>
